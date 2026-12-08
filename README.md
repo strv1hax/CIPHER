@@ -52,10 +52,42 @@ permissions asked. No data ever leaves your device.
 > **Tip:** the passphrase is everything. A strong one (a full sentence you'll remember) beats a
 > short complicated one. There is no "forgot password" — that's the point.
 
+## Using the DATA side — photos, files, anything
+
+CIPHER doesn't just seal text. The **DATA** tab turns any file on your phone — a photo, a video,
+a document, an APK, a zip — into a block of symbols you can keep anywhere, then rebuilds it
+byte for byte. Confirmed working end-to-end on a real phone.
+
+**Seal a file:**
+
+1. Open the **DATA** tab and tap **PICK Data**. Choose anything — it never leaves your device.
+2. Tap **Compile Data**. CIPHER seals the bytes and writes the symbol file for you, named
+   `symbol[your-file-name]CIPHER.txt` — the original name rides inside the block, sealed along
+   with everything else.
+3. Tap **Symbols .txt** and choose where to save it. That file *is* the sealed data. Move it,
+   back it up, stash it anywhere safe.
+
+**Open it again:**
+
+1. On the DATA tab, tap **LOAD .txt** and pick the symbols file.
+2. Tap **Rebuild Data** — CIPHER hands you back the exact original file, name included. Save it
+   with **Save Data**.
+
+**Size notes:**
+
+- Symbol files are bigger than the original (about 4/3 the size) — that's the seal, not bloat.
+- Photos and documents go through fine. Very large videos make very large symbol files; it
+  works, but expect to move multi-megabyte `.txt` files around.
+- Any single-symbol corruption in the file → red warning on rebuild, never a silently broken
+  picture.
+
 ## Requirements
 
 - Android 8.0 (Oreo) or newer
 - That's it. No account, no Google Play Services, no storage permissions.
+
+**Does CIPHER work with files, not just messages?** Yes — the DATA tab seals photos, videos and
+any file into a symbol `.txt` and rebuilds it byte-for-byte, tested end-to-end on a phone.
 
 ## Frequently asked questions
 
